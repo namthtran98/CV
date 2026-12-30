@@ -82,21 +82,100 @@ const paletteInput = document.getElementById('command-input');
 const paletteList = document.getElementById('command-list');
 const paletteEmpty = document.getElementById('command-empty');
 
+const COMMANDS = [
+  {
+    label: 'About',
+    hint: 'Section 01',
+    href: '#about',
+    keywords: 'about overview profile introduction who',
+  },
+  {
+    label: 'Skills',
+    hint: 'Section 02',
+    href: '#skills',
+    keywords: 'skills technologies tools stack programming testing systems',
+  },
+  {
+    label: 'Experience',
+    hint: 'Section 03',
+    href: '#experience',
+    keywords: 'experience jobs work history employment',
+  },
+  {
+    label: 'Projects',
+    hint: 'Section 04',
+    href: '#projects',
+    keywords: 'projects portfolio automation work',
+  },
+  {
+    label: 'Education & certifications',
+    hint: 'Section 05',
+    href: '#education',
+    keywords: 'education degree university certifications istqb toeic',
+  },
+  {
+    label: 'Contact',
+    hint: 'Section 06',
+    href: '#contact',
+    keywords: 'contact get in touch reach',
+  },
+  {
+    label: 'Email Nam',
+    hint: 'tranthanhnam.tpqn@gmail.com',
+    href: 'mailto:tranthanhnam.tpqn@gmail.com',
+    keywords: 'email mail message contact',
+  },
+  {
+    label: 'Call Nam',
+    hint: '0947 591 723',
+    href: 'tel:0947591723',
+    keywords: 'phone call mobile contact',
+  },
+  {
+    label: 'GitHub',
+    hint: 'github.com/namthtran98',
+    href: 'https://github.com/namthtran98',
+    keywords: 'github code repositories social',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    hint: 'linkedin.com/in/nam-tran-a11665172',
+    href: 'https://www.linkedin.com/in/nam-tran-a11665172',
+    keywords: 'linkedin professional network social',
+    external: true,
+  },
+  {
+    label: 'Back to top',
+    hint: 'Page top',
+    href: '#top',
+    keywords: 'top home start beginning',
+  },
+];
+
 if (palette && paletteTrigger && paletteInput && paletteList && paletteEmpty) {
   if (typeof palette.showModal !== 'function') {
     paletteTrigger.hidden = true;
   } else {
     let lastFocused = null;
+    let filteredCommands = [];
+    let activeIndex = -1;
 
-    const openPalette = () => {
-      if (palette.open) {
-        return;
+    const setActive = (index) => {
+      activeIndex = index;
+      const items = paletteList.children;
+
+      for (let i = 0; i < items.length; i += 1) {
+        items[i].setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
       }
-      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      paletteInput.value = '';
-      document.body.classList.add('command-open');
-      palette.showModal();
-      paletteInput.focus();
+
+      const activeItem = paletteList.children[activeIndex];
+      if (activeItem) {
+        paletteInput.setAttribute('aria-activedescendant', activeItem.id);
+        activeItem.scrollIntoView({ block: 'nearest' });
+      } else {
+        paletteInput.removeAttribute('aria-activedescendant');
+      }
     };
 
     const closePalette = () => {
@@ -105,7 +184,109 @@ if (palette && paletteTrigger && paletteInput && paletteList && paletteEmpty) {
       }
     };
 
+    const runCommand = (command) => {
+      if (!command) {
+        return;
+      }
+
+      closePalette();
+
+      const link = document.createElement('a');
+      link.href = command.href;
+      if (command.external) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+
+    const renderCommands = () => {
+      paletteList.replaceChildren();
+
+      filteredCommands.forEach((command, index) => {
+        const item = document.createElement('li');
+        item.className = 'command-item';
+        item.id = `command-option-${index}`;
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', 'false');
+
+        const label = document.createElement('span');
+        label.className = 'command-item-label';
+        label.textContent = command.label;
+
+        const hint = document.createElement('span');
+        hint.className = 'command-item-hint';
+        hint.textContent = command.hint;
+
+        item.append(label, hint);
+        item.addEventListener('mouseenter', () => setActive(index));
+        item.addEventListener('click', () => runCommand(command));
+        paletteList.appendChild(item);
+      });
+
+      const hasResults = filteredCommands.length > 0;
+      paletteEmpty.hidden = hasResults;
+      setActive(hasResults ? 0 : -1);
+    };
+
+    const filterCommands = () => {
+      const terms = paletteInput.value.toLowerCase().split(/\s+/).filter(Boolean);
+      filteredCommands = COMMANDS.filter((command) => {
+        const haystack = `${command.label} ${command.hint} ${command.keywords}`.toLowerCase();
+        return terms.every((term) => haystack.includes(term));
+      });
+      renderCommands();
+    };
+
+    const openPalette = () => {
+      if (palette.open) {
+        return;
+      }
+      lastFocused =
+        document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement
+          : null;
+      paletteInput.value = '';
+      filterCommands();
+      document.body.classList.add('command-open');
+      palette.showModal();
+      paletteList.scrollTop = 0;
+      paletteInput.focus();
+    };
+
     paletteTrigger.addEventListener('click', openPalette);
+    paletteInput.addEventListener('input', filterCommands);
+
+    paletteInput.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        if (filteredCommands.length === 0) {
+          return;
+        }
+        event.preventDefault();
+        setActive((activeIndex + 1) % filteredCommands.length);
+      } else if (event.key === 'ArrowUp') {
+        if (filteredCommands.length === 0) {
+          return;
+        }
+        event.preventDefault();
+        setActive((activeIndex - 1 + filteredCommands.length) % filteredCommands.length);
+      } else if (event.key === 'Enter') {
+        if (activeIndex < 0 || activeIndex >= filteredCommands.length) {
+          return;
+        }
+        event.preventDefault();
+        runCommand(filteredCommands[activeIndex]);
+      }
+    });
+
+    palette.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closePalette();
+      }
+    });
 
     document.addEventListener('keydown', (event) => {
       if (

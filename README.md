@@ -9,8 +9,9 @@ engineer moving into IT Helpdesk, with content taken directly from his CV.
 - `css/styles.css` — styling in the visual language of Brittany Chiang's well-known
   portfolio ([brittanychiang.com](https://brittanychiang.com), MIT): dark navy palette,
   mint-green accent, numbered monospace sections, fixed social rails
-- `js/main.js` — enhancements only: mobile navigation toggle, scroll-reveal and
-  scrollspy (both respect `prefers-reduced-motion`), footer year
+- `js/main.js` — enhancements only: `/` command palette (also available from the
+  header Search button), mobile navigation toggle, scroll-reveal and scrollspy
+  (both respect `prefers-reduced-motion`), footer year
 
 The design is re-implemented from scratch in plain HTML, CSS and JavaScript —
 no build step, no external assets, no framework code copied.
