@@ -14,20 +14,27 @@
 
   <header class="site-header">
     <a class="logo" href="#top">nt.</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-      <span class="nav-toggle-bar"></span>
-      <span class="nav-toggle-bar"></span>
-      <span class="nav-toggle-bar"></span>
-      <span class="visually-hidden">Toggle navigation</span>
-    </button>
-    <ol class="nav-menu" id="nav-menu">
-      <li><a href="#about"><span class="num">01.</span>About</a></li>
-      <li><a href="#skills"><span class="num">02.</span>Skills</a></li>
-      <li><a href="#experience"><span class="num">03.</span>Experience</a></li>
-      <li><a href="#projects"><span class="num">04.</span>Projects</a></li>
-      <li><a href="#education"><span class="num">05.</span>Education</a></li>
-      <li><a class="nav-cta" href="#contact">Contact</a></li>
-    </ol>
+    <div class="header-actions">
+      <button class="command-trigger" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-keyshortcuts="/" aria-controls="command-palette">
+        <svg class="command-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="command-trigger-label">Search</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Toggle navigation</span>
+      </button>
+      <ol class="nav-menu" id="nav-menu">
+        <li><a href="#about"><span class="num">01.</span>About</a></li>
+        <li><a href="#skills"><span class="num">02.</span>Skills</a></li>
+        <li><a href="#experience"><span class="num">03.</span>Experience</a></li>
+        <li><a href="#projects"><span class="num">04.</span>Projects</a></li>
+        <li><a href="#education"><span class="num">05.</span>Education</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ol>
+    </div>
   </header>
 
   <aside class="side-rail side-rail-left" aria-label="Social links">
@@ -265,6 +272,18 @@
 
     </div>
   </main>
+
+  <dialog class="command-palette" id="command-palette" aria-label="Command palette">
+    <label class="visually-hidden" for="command-input">Search commands</label>
+    <input class="command-input" id="command-input" type="search" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" aria-describedby="command-hint">
+    <ul class="command-list" id="command-list" role="listbox" aria-label="Commands"></ul>
+    <p class="command-empty" id="command-empty" role="status" hidden>No commands found.</p>
+    <p class="command-hint" id="command-hint">
+      <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
+      <span><kbd>Enter</kbd> to select</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </p>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>

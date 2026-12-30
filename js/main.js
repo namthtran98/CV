@@ -74,3 +74,77 @@ const year = document.getElementById('year');
 if (year) {
   year.textContent = String(new Date().getFullYear());
 }
+
+// Command palette
+const palette = document.getElementById('command-palette');
+const paletteTrigger = document.querySelector('.command-trigger');
+const paletteInput = document.getElementById('command-input');
+const paletteList = document.getElementById('command-list');
+const paletteEmpty = document.getElementById('command-empty');
+
+if (palette && paletteTrigger && paletteInput && paletteList && paletteEmpty) {
+  if (typeof palette.showModal !== 'function') {
+    paletteTrigger.hidden = true;
+  } else {
+    let lastFocused = null;
+
+    const openPalette = () => {
+      if (palette.open) {
+        return;
+      }
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      paletteInput.value = '';
+      document.body.classList.add('command-open');
+      palette.showModal();
+      paletteInput.focus();
+    };
+
+    const closePalette = () => {
+      if (palette.open) {
+        palette.close();
+      }
+    };
+
+    paletteTrigger.addEventListener('click', openPalette);
+
+    document.addEventListener('keydown', (event) => {
+      if (
+        event.key !== '/' ||
+        event.isComposing ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        palette.open
+      ) {
+        return;
+      }
+
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        (target.closest('input, textarea, select, [contenteditable="true"]') ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      openPalette();
+    });
+
+    palette.addEventListener('click', (event) => {
+      if (event.target === palette) {
+        closePalette();
+      }
+    });
+
+    palette.addEventListener('close', () => {
+      document.body.classList.remove('command-open');
+      paletteInput.value = '';
+      if (lastFocused && lastFocused.isConnected) {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    });
+  }
+}
