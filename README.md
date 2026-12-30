@@ -5,11 +5,15 @@ engineer moving into IT Helpdesk, with content taken directly from his CV.
 
 ## Site
 
-- `index.html` — single-page portfolio: about, skills, projects, experience, education and certifications, contact
-- `css/styles.css` — styling, responsive layout, dark-mode aware via `prefers-color-scheme`
-- `js/main.js` — small enhancements only: mobile navigation toggle and footer year
+- `index.html` — single-page portfolio: hero, about, skills, experience, projects, education and certifications, contact
+- `css/styles.css` — styling in the visual language of Brittany Chiang's well-known
+  portfolio ([brittanychiang.com](https://brittanychiang.com), MIT): dark navy palette,
+  mint-green accent, numbered monospace sections, fixed social rails
+- `js/main.js` — enhancements only: mobile navigation toggle, scroll-reveal and
+  scrollspy (both respect `prefers-reduced-motion`), footer year
 
-No build step, no external assets — plain HTML, CSS and JavaScript.
+The design is re-implemented from scratch in plain HTML, CSS and JavaScript —
+no build step, no external assets, no framework code copied.
 
 ## Enabling GitHub Pages
 
