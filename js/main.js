@@ -33,28 +33,40 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.1 });
   revealables.forEach((el) => revealObserver.observe(el));
-
-  // Highlight the nav link of the section currently in view
-  const links = document.querySelectorAll('.nav-menu a[href^="#"]');
-  const spyObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        links.forEach((link) => {
-          const active = link.getAttribute('href') === `#${entry.target.id}`;
-          link.classList.toggle('active', active);
-          if (active) {
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.page section[id]').forEach((section) => spyObserver.observe(section));
 } else {
   revealables.forEach((el) => el.classList.add('visible'));
 }
+
+// Highlight the nav link of the section under the viewport centre line
+const links = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
+const spySections = [...document.querySelectorAll('.page section[id]')];
+
+const updateSpy = () => {
+  const line = window.innerHeight * 0.5;
+  let currentId = spySections.length ? spySections[0].id : null;
+  spySections.forEach((section) => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= line && rect.bottom > line) {
+      currentId = section.id;
+    }
+  });
+  // At the very bottom of the page, highlight the last section
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    currentId = spySections[spySections.length - 1].id;
+  }
+  links.forEach((link) => {
+    const active = currentId !== null && link.getAttribute('href') === `#${currentId}`;
+    link.classList.toggle('active', active);
+    if (active) {
+      link.setAttribute('aria-current', 'true');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+};
+
+document.addEventListener('scroll', () => requestAnimationFrame(updateSpy), { passive: true });
+updateSpy();
 
 // Keep the footer year current
 const year = document.getElementById('year');
