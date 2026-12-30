@@ -173,6 +173,10 @@ section[id] {
   background: rgba(100, 255, 218, 0.1);
 }
 
+.nav-menu .nav-cta.active {
+  background: rgba(100, 255, 218, 0.14);
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -346,8 +350,10 @@ section[id] {
 }
 
 /* ===== Sections ===== */
+/* Bottom padding keeps the last child's margin inside the section, so
+   section boxes stay contiguous for the scrollspy */
 .section {
-  padding: 5rem 0 0;
+  padding: 5rem 0 2rem;
 }
 
 .section-title {

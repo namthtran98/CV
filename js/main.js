@@ -43,10 +43,11 @@ const spySections = [...document.querySelectorAll('.page section[id]')];
 
 const updateSpy = () => {
   const line = window.innerHeight * 0.5;
+  // The active section is the last one that has started above the centre
+  // line, so the highlight never drops between sections
   let currentId = spySections.length ? spySections[0].id : null;
   spySections.forEach((section) => {
-    const rect = section.getBoundingClientRect();
-    if (rect.top <= line && rect.bottom > line) {
+    if (section.getBoundingClientRect().top <= line) {
       currentId = section.id;
     }
   });
